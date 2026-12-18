@@ -50,7 +50,7 @@ export default function AerialPage() {
                 <Plate
                   src={d.img}
                   alt={`${d.name} at Airborne`}
-                  ratio="aspect-[4/5]"
+                  ratio="aspect-[2/3]"
                   caption={d.name}
                   sizes="(max-width: 640px) 100vw, 30vw"
                   imgClassName={d.focal}

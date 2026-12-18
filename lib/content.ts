@@ -225,7 +225,7 @@ export const aerialPage = {
         name: "Aerial Silk",
         line: "Two lengths of fabric become wraps, climbs, and dramatic drops. Silk builds grip strength, body awareness, and the confidence to trust your own line.",
         img: IMG.aerialSilk,
-        focal: "object-top",
+        focal: "object-center",
       },
     ],
   },
