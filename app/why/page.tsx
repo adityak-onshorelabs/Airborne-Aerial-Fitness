@@ -31,7 +31,7 @@ export default function WhyPage() {
         }
         lede={whyAirborne.body}
         image={IMG.brand}
-        imageAlt="Members moving together at Airborne"
+        imageAlt="An aerial backbend on the hammock at the Airborne studio"
         caption="The Airborne difference"
       />
 

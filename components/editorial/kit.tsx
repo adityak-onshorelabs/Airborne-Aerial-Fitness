@@ -3,6 +3,7 @@ import Image from "next/image";
 import { MediaReveal } from "@/components/ui/MediaReveal";
 import { Reveal } from "@/components/ui/Reveal";
 import { Cta } from "@/components/ui/primitives";
+import { isArtwork } from "@/lib/content";
 
 /**
  * "The Dossier" — the interior-page art language. Deliberately distinct from the
@@ -61,15 +62,23 @@ export function Plate({
   return (
     <figure>
       <div
-        className={`relative overflow-hidden ${ratio} ring-1 ring-inset ring-ink/15`}
+        className={`relative overflow-hidden ${ratio} ring-1 ring-inset ring-ink/15 ${
+          isArtwork(src) ? "bg-surface" : ""
+        }`}
       >
+        {/* Icon artwork (no real photo yet) is contained on a paper ground;
+            photos fill and crop as usual. */}
         <Image
           src={src}
           alt={alt}
           fill
           sizes={sizes}
           priority={priority}
-          className={`object-cover ${imgClassName ?? ""}`}
+          className={
+            isArtwork(src)
+              ? "object-contain p-[14%]"
+              : `object-cover ${imgClassName ?? ""}`
+          }
         />
       </div>
       {caption && (

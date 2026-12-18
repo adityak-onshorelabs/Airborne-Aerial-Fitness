@@ -4,6 +4,7 @@ import {
   EditorialSection,
 } from "@/components/editorial/kit";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { ContactButtons } from "@/components/ui/ContactButtons";
 import { KeyLabel } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { kidsPage, IMG } from "@/lib/content";
@@ -31,7 +32,7 @@ export default function KidsPage() {
         }
         lede={kidsPage.hero.lede}
         image={IMG.kids}
-        imageAlt="A child learning aerial movement safely at Airborne"
+        imageAlt="A young flyer holding an aerial hammock pose at Airborne"
         caption="Junior Aerial · Airborne"
       />
 
@@ -64,6 +65,12 @@ export default function KidsPage() {
       <EditorialSection
         index="05"
         label={kidsPage.gains.eyebrow}
+        images={IMG.kidsGallery}
+        imagesAlt={[
+          "A young flyer in a supported aerial hammock pose",
+          "A boy holding an aerial pose with the hammock",
+          "A young flyer balancing in an aerial hammock pose",
+        ]}
         title={kidsPage.gains.title}
         tone="surface"
       >
@@ -105,6 +112,12 @@ export default function KidsPage() {
             </Reveal>
           ))}
         </ul>
+        <Reveal>
+          <ContactButtons
+            className="mt-10"
+            message="Hi Airborne! I'd like to know more about kids aerial classes, prices and timings."
+          />
+        </Reveal>
       </EditorialSection>
 
       <FinalCta />

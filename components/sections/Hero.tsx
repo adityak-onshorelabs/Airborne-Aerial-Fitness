@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ParallaxMedia } from "@/components/ui/Parallax";
 import { StoreButtons } from "@/components/ui/StoreButtons";
 import { QrCode } from "@/components/ui/QrCode";
@@ -14,7 +14,6 @@ import { gsap } from "@/lib/gsap/register";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 
 export function Hero() {
-  const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const darkenRef = useRef<HTMLDivElement>(null);
@@ -45,14 +44,19 @@ export function Hero() {
     return () => mm.revert();
   }, []);
 
+  // `initial` must match on server and client (no reduced-motion branch), or
+  // hydration fails. Reduced motion is handled in CSS via data-reveal
+  // (app/globals.css), which forces these visible with no transform.
   const line = (i: number) => ({
-    initial: reduce ? {} : { opacity: 0, y: "0.55em" },
+    "data-reveal": true,
+    initial: { opacity: 0, y: "0.55em" },
     animate: { opacity: 1, y: "0em" },
     transition: { duration: 1, ease: easeExpo, delay: 0.15 + i * 0.12 },
   });
 
   const fade = (delay: number) => ({
-    initial: reduce ? {} : { opacity: 0, y: 18 },
+    "data-reveal": true,
+    initial: { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.9, ease: easeExpo, delay },
   });
@@ -66,17 +70,14 @@ export function Hero() {
       <div ref={mediaRef} className="absolute inset-0 will-change-transform">
         <ParallaxMedia
           src={IMG.hero}
-          alt="Airborne athletes mid-flow on aerial silks in a bright, airy studio, poised and powerful"
+          alt="Members in an aerial hammock class at the Airborne studio"
           className="absolute inset-0"
           sizes="100vw"
           priority
           overlay="cinematic"
           intensity={9}
-          // #4 aerial plate carries the studio wall logo near frame-center,
-          // right under the overlaid headline. Nudge the plate down (with a
-          // slight zoom so no top edge shows) so the logo drops below the copy
-          // and the headline sits on the blank upper wall.
-          imgClassName="scale-[1.15] translate-y-[10%]"
+          // Real class photo: keep the hammocks and members in frame.
+          imgClassName="object-[center_60%]"
         />
       </div>
       {/* extra left-weighted scrim for text legibility — the bright #4 plate

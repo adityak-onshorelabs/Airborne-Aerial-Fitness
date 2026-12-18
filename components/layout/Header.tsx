@@ -91,7 +91,7 @@ export function Header() {
             <Logo tone={solid ? "light" : "dark"} className="h-14 sm:h-16" />
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex 2xl:gap-8">
             {navLinks.map((l) => {
               const active = isActive(l.href);
               return (
@@ -145,7 +145,7 @@ export function Header() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className={`relative z-50 flex h-10 w-10 items-center justify-center border transition-colors duration-300 lg:hidden ${
+              className={`relative z-50 flex h-10 w-10 items-center justify-center border transition-colors duration-300 xl:hidden ${
                 solid
                   ? "border-line text-ink hover:border-ink/40"
                   : "border-white/20 text-white hover:border-white/40"
@@ -176,7 +176,7 @@ export function Header() {
 
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden ${
+        className={`fixed inset-0 z-40 xl:hidden ${
           open ? "pointer-events-auto" : "pointer-events-none"
         }`}
       >

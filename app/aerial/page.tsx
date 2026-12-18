@@ -32,8 +32,8 @@ export default function AerialPage() {
         }
         lede={aerialPage.hero.lede}
         image={IMG.aerialSignature}
-        imageAlt="An aerialist suspended on silks inside the Airborne studio"
-        caption="Silk · Airborne studio"
+        imageAlt="Members in an aerial hammock class at the Airborne studio"
+        caption="Aerial class · Airborne studio"
       />
 
       {/* Disciplines — two plates */}
@@ -71,7 +71,7 @@ export default function AerialPage() {
         lede={aerialPage.gains.body}
         tone="surface"
         image={IMG.strength}
-        imageAlt="An athlete holding a powerful straight-arm planche, showing full-body strength"
+        imageAlt="Members building strength in an aerial hammock class at Airborne"
         imageClassName="object-[center_72%]"
       >
         <dl className="grid gap-x-12 sm:grid-cols-2">

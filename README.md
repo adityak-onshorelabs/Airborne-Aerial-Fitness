@@ -1,6 +1,6 @@
 # Airborne Aerial Fitness — Website
 
-A brand, discovery, and app-conversion website for **Airborne Aerial Fitness**, a premium boutique fitness studio in Mumbai (Lower Parel + Mazgaon). The site establishes Airborne as a leading aerial-fitness destination and a complete boutique studio, and drives visitors to **download the Airborne app**. It contains evergreen content only; all transactional flows (booking, schedules, payments, memberships) live in the app.
+A brand, discovery, and app-conversion website for **Airborne Aerial Fitness** (airbornefitnessindia.com), a premium boutique fitness studio in Mumbai (Lower Parel + Mazgaon). The site covers the activities, the studio and what Airborne offers, with real photos and videos, and sends visitors to **the Airborne app or WhatsApp**. It shows **no prices and no class timings**: booking, schedules, payments and memberships live in the app.
 
 ## Architecture
 
@@ -8,15 +8,17 @@ A **multi-page** site (Next.js App Router). The home page is a cinematic, scroll
 
 | Route | Purpose |
 |-------|---------|
-| `/`         | Home — cinematic showcase + hub (hero, brand, signature aerial pin-scene, formats strip, explore grid, community, app, CTA) |
+| `/`         | Home — cinematic showcase + hub (hero, brand, signature aerial pin-scene, class icon strip, video showcase, community, call-back form, app) |
 | `/aerial`   | Signature discipline — silk & hoop, what you build, from-zero path, safety |
-| `/classes`  | Full format index, how a class runs, levels |
+| `/classes`  | Each class described (from Zuno class types) with "Download the App" / "Chat on WhatsApp", format index, how a class runs, levels, call-back form |
 | `/kids`     | Age bands, what kids build, parent reassurance |
-| `/studios`  | Locations, first-visit flow, on-site facilities |
+| `/studios`  | Locations with landmarks + phone numbers, first-visit flow, facilities, call-back form |
 | `/why`      | Reasons + the Airborne standard |
+| `/train`    | "Train with Airborne": teacher training courses (WYA), brochures, sign-up form |
 | `/faq`      | Editorial accordion |
+| `/download` | Bare landing with both store buttons (the QR target) |
 
-Shared chrome (Header, custom Cursor, ScrollSmoother wrapper, Footer) lives in `app/layout.tsx` so it persists across route changes. The header shows the active nav link via `usePathname`.
+Shared chrome (Header, custom Cursor, floating WhatsApp button, ScrollSmoother wrapper, Footer) lives in `app/layout.tsx` so it persists across route changes. The header shows the active nav link via `usePathname`.
 
 ## Stack
 
@@ -32,7 +34,7 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build      # production build
 npm run start      # serve the production build
-npm run qr         # regenerate qr.svg locally (then upload to ImageKit)
+npm run qr         # regenerate public/qr.svg from siteConfig.app.qrUrl
 ```
 
 ## Project structure
@@ -53,42 +55,51 @@ components/
   ui/           primitives (Eyebrow, KeyLabel, Cta…), MediaFrame, Parallax,
                 StoreButtons, QrCode, Marquee, icons, Logo
 lib/
-  site-config.ts  ← ALL outbound URLs + contact + locations + nav (edit here only)
-  content.ts      ← evergreen copy + the central image manifest (IMG) incl. the
-                    hosted-image REMOTE map
+  site-config.ts  ← ALL outbound URLs + contact + phones + WhatsApp + form
+                    recipient + locations + nav (edit here only)
+  content.ts      ← evergreen copy + the central image manifest (IMG), class
+                    icon map, video slots, call-back options
+  courses.ts      ← teacher training courses for /train (add / remove / hide)
+  forms.ts        ← form → email delivery (FormSubmit)
+  zuno.ts         ← class types (descriptions only) from the booking backend
   motion.ts       shared animation variants
   gsap/           register + SmoothScrollProvider
-public/         favicon + other static files (imagery/mockups/badges/QR live on ImageKit)
+public/
+  photos/       real Airborne photos (every photo slot points here)
+  icons/        the client's class icon artwork (from "AAF - Window (3)" PDF)
+  brochures/    course brochure PDFs (compressed)
+  videos/       (create) client videos for the video showcase
+  qr.svg, og.jpg, favicon.svg
 scripts/        generate-qr.mjs
 ```
 
-## Store links + QR (single-place edits)
+## Store links, WhatsApp + QR (single-place edits)
 
-Every App Store / Google Play badge and every QR reads from **`lib/site-config.ts` → `app`**:
+Everything outbound reads from **`lib/site-config.ts`**:
 
-```ts
-app: {
-  appStoreUrl:  "…",   // Apple App Store listing  — used by <StoreButtons/>
-  playStoreUrl: "…",   // Google Play listing      — used by <StoreButtons/>
-  downloadUrl:  "…",   // smart/deep link the QR encodes; also every "Download" CTA
-}
-```
+- `app.appStoreUrl` / `app.playStoreUrl` — live store listings.
+- `app.qrUrl` — what the QR encodes. After changing it, run `npm run qr`.
+- `whatsapp.number` — **PLACEHOLDER (`910000000000`) until the client confirms the number.** Digits only, country code first. Drives the floating button and every "Chat on WhatsApp" button.
+- `contact.phones`, `contact.email`, `locations.*` (address, landmark, maps link).
 
-1. Paste the real listing URLs into `appStoreUrl` / `playStoreUrl`.
-2. Set `downloadUrl` to the smart link (branch/deep link resolving to the right store).
-3. Run `npm run qr` to regenerate `qr.svg` for the new URL, then upload it to ImageKit (`assets/qr.svg`).
+## Forms (call back + course sign-up)
 
-> These are currently **placeholders** — the badges and QR render but point at placeholder targets until real URLs are set.
+Both forms email their entries to `siteConfig.forms.recipient` (interim: airbornefitnessindia@gmail.com) through [FormSubmit](https://formsubmit.co), so there is no backend or API key.
+
+**Before launch:** submit one test entry from the live site. FormSubmit then emails an "Activate Form" link to the recipient inbox; click it once. Entries sent before activation are not delivered. Changing the recipient needs a new activation.
 
 ## Swapping content & imagery
 
-- **Imagery** → the `IMG` map in `lib/content.ts`. All shots are hosted on ImageKit (via the `REMOTE` map and the `IK` assets base); several remain placeholders awaiting final Airborne photography — repoint any slot in one place. All images flow through `next/image` (remote hosts whitelisted in `next.config.mjs`).
-- **Copy** → `lib/content.ts` (evergreen only; no pricing/schedules/availability).
+- **Photos** → `PHOTO` / `IMG` in `lib/content.ts`, files in `public/photos`. Only real Airborne photos: no AI-generated or stock images. Slots for classes with no photo yet use the client's icon artwork (`/icons/...`), which `Plate` renders contained on a paper ground.
+- **Class icons** → `classArt` in `lib/content.ts`. "Aerial Silk & Hoop" shows both icons until the client decides whether to split it; Kids uses the Aerial Fitness icon until a kids icon is chosen; Dance has no icon in the set yet (falls back to a line icon).
+- **Videos** → `videoShowcase.videos` in `lib/content.ts`: put an MP4 in `public/videos` and set `src`. Empty slots show "Video coming soon".
+- **Courses** → `lib/courses.ts`. Copy an entry to add one, delete it or set `hidden: true` to remove it. `price` stays `null` (not shown) until the client confirms.
+- **Copy** → `lib/content.ts`.
 - **Testimonials** in `lib/content.ts` are marked `placeholder: true`. Replace with real, approved quotes before public launch.
 
 ## Content rules (do not break)
 
-No pricing, plan comparisons, schedules, availability, offers, or booking UI. These change and are owned by the app; every such CTA routes to `siteConfig.app.downloadUrl`.
+No prices, fees, packages, GST, plan comparisons, class timings, schedules or timetables anywhere on the site. Where a visitor would look for them, show the two buttons ("Download the App" + "Chat on WhatsApp", `components/ui/ContactButtons.tsx`). No AI-generated imagery.
 
 ## Deploy
 
@@ -99,7 +110,7 @@ npx vercel        # preview
 npx vercel --prod # production
 ```
 
-No backend, database, CMS, or app API dependency.
+No backend, database or CMS. `/classes` reads class descriptions from the Zuno booking API at build/revalidate time (hourly), with a frozen fallback in `lib/zuno-fallback.ts`.
 
 ## SEO / a11y / performance
 

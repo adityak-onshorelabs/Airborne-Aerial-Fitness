@@ -11,7 +11,7 @@ export function FinalCta() {
     <section className="relative overflow-hidden bg-[#061615] text-white">
       <ParallaxMedia
         src={IMG.finalCta}
-        alt="An Airborne aerialist suspended against a dark, cinematic studio backdrop"
+        alt="An Airborne coach in an inverted aerial hammock pose in the studio"
         className="absolute inset-0"
         sizes="100vw"
         overlay="cinematic"

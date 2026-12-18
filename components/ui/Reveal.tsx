@@ -1,12 +1,16 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode, ElementType } from "react";
 import { reveal, stagger, revealChild, viewportOnce } from "@/lib/motion";
 
 /**
- * Scroll reveal wrapper. Honors prefers-reduced-motion globally:
- * when reduced, children render immediately with no transform.
+ * Scroll reveal wrapper. Server and client always render the same motion
+ * element (marked data-reveal), so hydration matches. Reduced motion is handled
+ * in CSS (app/globals.css): under prefers-reduced-motion, [data-reveal] is
+ * forced visible with no transform. An earlier version swapped to a plain tag
+ * under reduced motion, which left the server-rendered `opacity:0` inline style
+ * in place after hydration and hid the page.
  */
 export function Reveal({
   children,
@@ -21,16 +25,12 @@ export function Reveal({
   variants?: Variants;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
   const M = motion[as as keyof typeof motion] as typeof motion.div;
 
-  if (reduce) {
-    const Tag = as as ElementType;
-    return <Tag className={className}>{children}</Tag>;
-  }
 
   return (
     <M
+      data-reveal
       className={className}
       variants={variants}
       initial="hidden"
@@ -52,16 +52,12 @@ export function RevealGroup({
   className?: string;
   as?: ElementType;
 }) {
-  const reduce = useReducedMotion();
   const M = motion[as as keyof typeof motion] as typeof motion.div;
 
-  if (reduce) {
-    const Tag = as as ElementType;
-    return <Tag className={className}>{children}</Tag>;
-  }
 
   return (
     <M
+      data-reveal
       className={className}
       variants={stagger}
       initial="hidden"
@@ -82,16 +78,11 @@ export function RevealItem({
   className?: string;
   as?: ElementType;
 }) {
-  const reduce = useReducedMotion();
   const M = motion[as as keyof typeof motion] as typeof motion.div;
 
-  if (reduce) {
-    const Tag = as as ElementType;
-    return <Tag className={className}>{children}</Tag>;
-  }
 
   return (
-    <M className={className} variants={revealChild}>
+    <M data-reveal className={className} variants={revealChild}>
       {children}
     </M>
   );

@@ -19,7 +19,7 @@ export default function FaqPage() {
   return (
     <>
       <EditorialHero
-        index="06"
+        index="07"
         kicker="Good to Know"
         title={
           <>
@@ -28,13 +28,13 @@ export default function FaqPage() {
             answered
           </>
         }
-        lede="Everything worth knowing before your first session. Booking, schedules, and memberships all live in the Airborne app."
+        lede="Everything worth knowing before your first session. For prices and class timings, download the Airborne app or chat with us on WhatsApp."
         image={IMG.aerialDetail}
-        imageAlt="Detail of an aerialist's grip at Airborne"
-        caption="Grip & line · Airborne"
+        imageAlt="An inverted aerial split on the hammock at Airborne"
+        caption="Aerial · Airborne"
       />
 
-      <EditorialSection index="07" label="The answers" title="Before you fly.">
+      <EditorialSection index="08" label="The answers" title="Before you fly.">
         <FaqList />
       </EditorialSection>
 

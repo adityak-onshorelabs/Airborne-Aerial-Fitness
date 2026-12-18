@@ -77,6 +77,12 @@ div[id].anchor {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+  /* Scroll reveals (components/ui/Reveal): show content at once, no rise.
+     !important beats framer-motion's inline opacity/transform styles. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Custom cursor active → hide the native one (desktop, non-reduced only; the

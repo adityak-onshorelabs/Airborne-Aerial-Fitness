@@ -7,12 +7,12 @@
 export const siteConfig = {
   name: "Airborne Aerial Fitness",
   shortName: "Airborne",
-  domain: "https://airborne-aerial-fitness.vercel.app", // set production domain
+  domain: "https://airbornefitnessindia.com",
   description:
     "Mumbai's premium boutique fitness studio for aerial fitness, movement, strength, and confidence. Aerial, Pilates, yoga, functional and kids programs across Lower Parel and Mazgaon.",
   tagline: "Discover Fitness Against Gravity",
 
-  // App download — every transactional CTA routes to these.
+  // App download — every "Download the App" CTA routes to these.
   app: {
     // Live store listings.
     appStoreUrl:
@@ -24,17 +24,37 @@ export const siteConfig = {
     downloadUrl: "/download",
     // Absolute URL the QR encodes → the same /download landing. Must be absolute
     // for a phone camera to open it. Kept a literal string so
-    // scripts/generate-qr.mjs can read it; update the domain, then `npm run qr`.
-    qrUrl: "https://airborne-aerial-fitness.vercel.app/download", // update domain when live
+    // scripts/generate-qr.mjs can read it; after changing it, run `npm run qr`.
+    qrUrl: "https://airbornefitnessindia.com/download",
+  },
+
+  // WhatsApp chat — the floating button and every "Chat on WhatsApp" CTA.
+  whatsapp: {
+    // From the brochure contact list (first number, +91 98331 61481).
+    // Digits only, country code first, no "+" or spaces.
+    number: "919833161481",
+    // Pre-filled first message.
+    message:
+      "Hi Airborne! I'd like to know more about your classes, prices and timings.",
   },
 
   social: {
-    instagram: "https://instagram.com/airborneaerialfitness", // PLACEHOLDER handle
+    instagram: "https://instagram.com/airborneaerialfitness",
+    instagramHandle: "@airborneaerialfitness",
   },
 
   contact: {
-    email: "hello@airborne.fit", // PLACEHOLDER
-    phone: "+91 00000 00000", // PLACEHOLDER
+    email: "airbornefitnessindia@gmail.com",
+    // General enquiry numbers (both studios).
+    phones: ["+91 98331 61481", "+91 81082 82810"],
+  },
+
+  // Where website form entries (call-back requests, course sign-ups) are sent.
+  // Interim: the client's Gmail, until they confirm the final destination.
+  // Delivery goes through FormSubmit (see lib/forms.ts); the very first entry
+  // triggers a one-time "activate this form" email to this inbox.
+  forms: {
+    recipient: "airbornefitnessindia@gmail.com",
   },
 
   locations: {
@@ -42,6 +62,7 @@ export const siteConfig = {
       name: "Lower Parel",
       address:
         "CD House, Ground Floor, Mathuradas Mill Compound, Unit No. 2, NM Joshi Marg, next to Antisocial Club, Lower Parel, Mumbai, Maharashtra 400013",
+      landmark: "Next to Antisocial Club",
       // PLACEHOLDER — replace with official Maps link from the app.
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Airborne+Aerial+Fitness+Lower+Parel+Mathuradas+Mill+Compound+Mumbai",
@@ -49,7 +70,8 @@ export const siteConfig = {
     mazgaon: {
       name: "Mazgaon",
       address:
-        "1st Floor, AF Business House, Nesbit Road, Tadwadi, Mazgaon, Mumbai, Maharashtra 400010",
+        "Airborne Aerial Fitness, 1st Floor, AF Business House, Nesbit Rd, Tadwadi, Mazgaon, Mumbai, Maharashtra 400010",
+      landmark: "Above SBI Bank, next to Day 2 Day Chemist",
       // PLACEHOLDER — replace with official Maps link from the app.
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Airborne+Aerial+Fitness+Mazgaon+Nesbit+Road+Mumbai",
@@ -64,6 +86,16 @@ export const siteConfig = {
 
 export type SiteConfig = typeof siteConfig;
 
+/** wa.me deep link with the default (or a custom) pre-filled message. */
+export function whatsappUrl(message: string = siteConfig.whatsapp.message) {
+  return `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(message)}`;
+}
+
+/** "+91 98331 61481" → "tel:+919833161481". */
+export function telHref(phone: string) {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}
+
 // Primary nav — dedicated route per page (multi-page site).
 export const navLinks = [
   { label: "Aerial", href: "/aerial" },
@@ -71,5 +103,6 @@ export const navLinks = [
   { label: "Kids", href: "/kids" },
   { label: "Studios", href: "/studios" },
   { label: "Why Airborne", href: "/why" },
+  { label: "Train with Airborne", href: "/train" },
   { label: "FAQ", href: "/faq" },
 ] as const;

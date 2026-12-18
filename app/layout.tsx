@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/layout/SiteChrome";
 import { ScrollReset } from "@/components/layout/ScrollReset";
 import { SmoothScrollProvider } from "@/lib/gsap/SmoothScrollProvider";
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import "./globals.css";
 
 // Headline / display typeface: Archivo — a modern grotesque set uppercase for
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/assets/og.jpg",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
         alt: "Airborne Aerial Fitness — premium aerial and boutique fitness studio in Mumbai",
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Airborne Aerial Fitness — Discover Fitness Against Gravity",
     description: siteConfig.description,
-    images: ["https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/assets/og.jpg"],
+    images: ["/og.jpg"],
   },
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
@@ -87,8 +88,8 @@ const jsonLd = {
   name: siteConfig.name,
   description: siteConfig.description,
   url: siteConfig.domain,
-  image: "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/assets/og.jpg",
-  telephone: siteConfig.contact.phone,
+  image: `${siteConfig.domain}/og.jpg`,
+  telephone: siteConfig.contact.phones[0],
   email: siteConfig.contact.email,
   sameAs: [siteConfig.social.instagram],
   areaServed: "Mumbai",
@@ -146,6 +147,8 @@ export default function RootLayout({
             the layout so it persists across route changes; SiteChrome hides it
             on bare landings like /download. */}
         <SiteHeader />
+        {/* Floating WhatsApp chat, on every page (fixed → outside the smoother). */}
+        <WhatsAppFloat />
         <SmoothScrollProvider>
           <ScrollReset />
           <main id="main">{children}</main>

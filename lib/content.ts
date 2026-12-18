@@ -6,25 +6,63 @@
  * Image paths are centralized here so any asset can be swapped in one place.
  */
 
-// All imagery now served from ImageKit (assets folder mirrors the old
-// public/assets names 1:1). Base for the migrated placeholders:
-const IK = "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/assets";
+// ── Imagery ─────────────────────────────────────────────────────────────────
+// Every photo on the site is a REAL Airborne photo, served from public/photos.
+// No AI-generated or stock imagery (client review, Dec 2026). Sources: the
+// client's "website pictures" Drive folder (adult aerial, functional, yoga,
+// kids aerial) and the teacher-training brochures (founder shoot + a hammock
+// class). Files are resized to ≤2000px with camera/GPS metadata stripped. To
+// swap a photo, drop the file into public/photos and repoint a slot below.
+//
+// Classes with no real photo yet (aerial hoop, Pilates, trampoline, dance) use
+// the client's own class icon artwork (public/icons, from the "AAF - Window
+// (3)" icon set) instead. Any slot that points at an /icons/ file is rendered
+// as an artwork plate (contained, on a paper ground) rather than a cropped
+// photo: see isArtwork() and the Plate component.
+const PHOTO = {
+  // Brochures: hammock class in the studio (wide) + founder shoot.
+  classWide: "/photos/studio-class-hammock.jpg",
+  classWide2: "/photos/studio-class-hammock-2.jpg",
+  inversionStudio: "/photos/aerial-inversion-studio.jpg",
+  pose: (n: number) => `/photos/aerial-pose-${String(n).padStart(2, "0")}.jpg`,
+  // Drive: adult aerial fitness.
+  adultSplit: "/photos/aerial-adult-split.jpg",
+  adultSplit2: "/photos/aerial-adult-split-2.jpg",
+  adultLunge: "/photos/aerial-adult-lunge.jpg",
+  adultHammock: "/photos/aerial-adult-hammock-purple.jpg",
+  adultBackbend: "/photos/aerial-adult-backbend.jpg",
+  adultSeated: "/photos/aerial-adult-seated.jpg",
+  adultInversion: "/photos/aerial-adult-inversion.jpg",
+  // Drive: functional training.
+  functionalGroup: "/photos/functional-group.jpg",
+  functionalKettlebell: "/photos/functional-kettlebell.jpg",
+  functionalSquat: "/photos/functional-squat.jpg",
+  functionalPullup: "/photos/functional-pullup.jpg",
+  // Drive: yoga.
+  yogaWarrior: "/photos/yoga-warrior.jpg",
+  yogaTree: "/photos/yoga-tree.jpg",
+  yogaLunge: "/photos/yoga-lunge.jpg",
+  // Drive: kids aerial (01–10).
+  kids: (n: number) => `/photos/kids-aerial-${String(n).padStart(2, "0")}.jpg`,
+} as const;
 
-const REMOTE = {
-  aerial:
-    "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/imgi_2_aerial-fitness-BO_QLCAn.jpg?updatedAt=1784050504447",
-  pilates:
-    "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/imgi_7_mat-pilates-DhJwisHP.png?updatedAt=1784050504763",
-  functional:
-    "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/imgi_5_functional-training-BavPHi1S.png?updatedAt=1784050504756",
-  dance:
-    "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/imgi_4_dance-fitness-Cj_A_O1r.png?updatedAt=1784050504111",
-  trampoline:
-    "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/imgi_8_trampoline-fitness-CT8Uz5vj.png?updatedAt=1784050504698",
-  yoga:
-    "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/imgi_9_yoga-C4dUkEuB.png?updatedAt=1784050504679",
-  aerialSilkHoop:
-    "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/imgi_3_aerial-silk-hoop-Bo37EdO_.png?updatedAt=1784050504677",
+// The client's class icon artwork (transparent WebP, extracted from the PDF).
+export const ART = {
+  aerialFitness: "/icons/aerial-fitness.webp",
+  aerialSilk: "/icons/aerial-silk.webp",
+  aerialHoop: "/icons/aerial-hoop.webp",
+  functional: "/icons/functional-training.webp",
+  pilates: "/icons/pilates.webp",
+  trampoline: "/icons/trampoline.webp",
+  yoga: "/icons/yoga.webp",
+} as const;
+export type ArtKey = keyof typeof ART;
+
+/** True when an image slot holds icon artwork rather than a photo. */
+export const isArtwork = (src: string) => src.startsWith("/icons/");
+
+// App screenshots + device mockup (real app UI, hosted on ImageKit).
+const APP = {
   app1: "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/IMG_3969.PNG",
   app2: "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/IMG_3970.PNG",
   app3: "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/IMG_3971.PNG",
@@ -32,66 +70,79 @@ const REMOTE = {
     "https://ik.imagekit.io/adityakamarouthu/Onshorelabs/Airborne/mockups/Shot-2.png",
 } as const;
 
-// Branded, on-brand wide (16:9, ~2752x1536) studio plates generated for
-// Airborne — carry the studio wall logo. Used for horizontal / full-bleed
-// slots. Portrait discipline shots live in REMOTE.* above.
-const GEN = {
-  aerialBright: `${IK}/Gemini_Generated_Image_9lybb9lybb9lybb9.png`,
-  // Branded aerial silk & hoop plate — used for every silk/hoop mention.
-  aerialSilkHoopBrand: `${IK}/Gemini_Generated_Image_9lybb9lybb9lybb9.png?updatedAt=1784282332892`,
-  // Vertical (4:5) branded plates for the /aerial apparatus cards.
-  aerialSilkVertical: `${IK}/Gemini_Generated_Image_89b82289b82289b8.png`,
-  aerialHoopVertical: `${IK}/Gemini_Generated_Image_fhvp3nfhvp3nfhvp.png`,
-  aerialDark: `${IK}/Gemini_Generated_Image_i77cd7i77cd7i77c.png`,
-  functional: `${IK}/Gemini_Generated_Image_11y38q11y38q11y3.png`,
-  pilates: `${IK}/Gemini_Generated_Image_yrc595yrc595yrc5.png`,
-  yoga: `${IK}/Gemini_Generated_Image_qb80qxqb80qxqb80.png`,
-} as const;
-
 export const IMG = {
-  hero: GEN.aerialBright,
-  brand: REMOTE.aerial,
-  // Wide banner slots (PageHero, SignatureAerial plate) → landscape GEN plates.
-  aerialSignature: GEN.aerialDark,
-  aerialDetail: GEN.aerialBright,
-  // Dedicated silk & hoop image for any aerial silk/hoop mention.
-  aerialSilkHoop: GEN.aerialSilkHoopBrand,
-  adults: `${IK}/adults.jpg`,
-  kids: `${IK}/kids.jpg`,
-  facilities: GEN.functional,
-  studioLowerParel: `${IK}/studio-lowerparel.jpg`,
-  studioMazgaon: `${IK}/studio-mazgaon.jpg`,
-  appShotA: REMOTE.app1,
-  appShotB: REMOTE.app2,
-  appShotC: REMOTE.app3,
+  hero: PHOTO.classWide,
+  brand: PHOTO.adultBackbend,
+  // Wide banner slots (PageHero, SignatureAerial plate).
+  aerialSignature: PHOTO.classWide2,
+  aerialDetail: PHOTO.adultInversion,
+  aerialSilkHoop: PHOTO.adultHammock,
+  aerialSilk: PHOTO.adultSplit2,
+  // No hoop photo from the client yet: a real studio aerial shot stands in.
+  aerialHoop: PHOTO.adultSeated,
+  adults: PHOTO.adultSplit,
+  kids: PHOTO.kids(3),
+  // Kids page triptych.
+  kidsGallery: [PHOTO.kids(6), PHOTO.kids(5), PHOTO.kids(4)],
+  // Founder, from the teacher-training brochure.
+  train: PHOTO.pose(10),
+  facilities: PHOTO.classWide2,
+  studioLowerParel: PHOTO.classWide,
+  studioMazgaon: PHOTO.classWide2,
+  appShotA: APP.app1,
+  appShotB: APP.app2,
+  appShotC: APP.app3,
   // Pre-rendered 3-phone device mockup (real frames, transparent bg).
-  appMockup: REMOTE.appMockup,
-  finalCta: GEN.yoga,
-  strength: GEN.functional,
+  appMockup: APP.appMockup,
+  finalCta: PHOTO.inversionStudio,
+  strength: PHOTO.classWide,
   // Vertical triptych for the "How it works" session flow.
-  sessionShots: [
-    `${IK}/vertical-1.jpg`,
-    `${IK}/vertical-2.jpg`,
-    `${IK}/vertical-4.jpg`,
-  ],
+  sessionShots: [PHOTO.adultLunge, PHOTO.functionalSquat, PHOTO.yogaTree],
   formats: {
-    silkHoop: GEN.aerialSilkHoopBrand,
-    pilates: REMOTE.pilates,
-    functional: REMOTE.functional,
-    dance: REMOTE.dance,
-    trampoline: REMOTE.trampoline,
-    yoga: REMOTE.yoga,
-    kidsAerial: `${IK}/format-kids-aerial.jpg`,
+    silkHoop: PHOTO.adultHammock,
+    silk: PHOTO.adultSplit2,
+    hoop: PHOTO.adultSeated, // stand-in until the client sends a hoop photo
+    pilates: ART.pilates,
+    functional: PHOTO.functionalKettlebell,
+    dance: PHOTO.classWide, // no dance photo or icon yet: generic studio shot
+    trampoline: ART.trampoline,
+    yoga: PHOTO.yogaWarrior,
+    kidsAerial: PHOTO.kids(2),
   },
   community: [
-    `${IK}/community-1.jpg`,
-    `${IK}/community-2.jpg`,
-    `${IK}/community-3.jpg`,
-    `${IK}/community-4.jpg`,
-    `${IK}/community-5.jpg`,
-    `${IK}/community-6.jpg`,
+    PHOTO.adultSplit2,
+    PHOTO.kids(5),
+    PHOTO.functionalPullup,
+    PHOTO.kids(8),
+    PHOTO.adultSeated,
+    PHOTO.kids(9),
+    PHOTO.yogaLunge,
+    PHOTO.kids(10),
+    PHOTO.adultInversion,
+    PHOTO.kids(7),
   ],
 } as const;
+
+/**
+ * Class name → the client's icon artwork shown on class cards. Names match the
+ * formats list below and the Zuno class types. Silk and Hoop are separate
+ * cards; the booking system still has one "Aerial Silk & Hoop" class type,
+ * which shows both icons. Kids uses
+ * the Aerial Fitness icon until the client picks a kids icon. Dance has no icon
+ * in the set yet → falls back to the old line icon (see ClassIcon).
+ */
+export const classArt: Record<string, readonly ArtKey[]> = {
+  "Aerial Fitness": ["aerialFitness"],
+  "Aerial Silk & Hoop": ["aerialSilk", "aerialHoop"],
+  "Aerial Silk": ["aerialSilk"],
+  "Aerial Hoop": ["aerialHoop"],
+  "Mat Pilates": ["pilates"],
+  Pilates: ["pilates"],
+  "Functional Training": ["functional"],
+  "Trampoline Fitness": ["trampoline"],
+  Yoga: ["yoga"],
+  "Kids Aerial Fitness": ["aerialFitness"],
+};
 
 export const heroContent = {
   eyebrow: "Aerial-led boutique fitness · Mumbai",
@@ -159,13 +210,13 @@ export const aerialPage = {
       {
         name: "Aerial Silk",
         line: "Two lengths of fabric become wraps, climbs, and dramatic drops. Silk builds grip strength, body awareness, and the confidence to trust your own line.",
-        img: GEN.aerialSilkVertical,
+        img: IMG.aerialSilk,
         focal: "object-top",
       },
       {
         name: "Aerial Hoop",
         line: "A steel ring suspended in the air. Hoop rewards control and shapes, teaching you to hold, balance, and flow through poses with precision and grace.",
-        img: GEN.aerialHoopVertical,
+        img: IMG.aerialHoop,
         focal: "object-center",
       },
     ],
@@ -265,7 +316,7 @@ export const kidsPage = {
       "Small batches — every child seen, every step of the way",
       "CCTV-secured studios and a calm, supervised environment",
     ],
-    note: "Trials, age placement, and schedules all live in the Airborne app.",
+    note: "For trials, age placement, prices and timings, download the Airborne app or chat with us on WhatsApp.",
   },
   cta: "Book a Kids Trial",
 };
@@ -305,10 +356,15 @@ export const formats = {
     "Aerial is where Airborne begins, not where it ends. Explore the full range of formats, each held to the same premium standard.",
   items: [
     {
-      name: "Aerial Silk & Hoop",
-      line: "Signature suspended work that builds grace and raw strength.",
-      img: IMG.formats.silkHoop,
+      name: "Aerial Silk",
+      line: "Climbs, wraps and drops on fabric that build grip, grace and raw strength.",
+      img: IMG.formats.silk,
       feature: true,
+    },
+    {
+      name: "Aerial Hoop",
+      line: "Strength and control on a suspended ring, flowing through poses with precision.",
+      img: IMG.formats.hoop,
     },
     {
       name: "Mat Pilates",
@@ -489,12 +545,76 @@ export const faqs = {
     },
     {
       q: "How do I book a class or a trial?",
-      a: "Booking, trials, schedules, and memberships all live in the Airborne app. Download it to book your first session in a few taps.",
+      a: "Booking and trials live in the Airborne app. Download it to book your first session in a few taps, or chat with us on WhatsApp and we'll help you get started.",
     },
     {
-      q: "Where can I view memberships and schedules?",
-      a: "Everything current, memberships, schedules, availability and offers, is managed in the Airborne app so it's always up to date.",
+      q: "Where can I find prices and class timings?",
+      a: "Prices, packages and class timings change through the year, so we keep them in the Airborne app where they're always current. You can also chat with us on WhatsApp or request a call back and we'll share them with you.",
     },
+    {
+      q: "Do you run aerial teacher training?",
+      a: "Yes. Our founder, Zamina Ladiwala, runs Aerial Fitness Certified Teacher Training Courses accredited by the World Yoga Alliance (WYA). See Train with Airborne for upcoming courses.",
+    },
+  ],
+};
+
+// Where prices / timings used to be: send visitors to the app or WhatsApp.
+export const pricesTimings = {
+  title: "Prices & class timings",
+  body: "Prices, packages and timings change through the year, so we keep them where they're always current: in the Airborne app. Prefer to talk? Chat with us on WhatsApp.",
+};
+
+// Video showcase: real class clips from the client's "website pictures" Drive
+// folder, re-encoded for the web (H.264 MP4, ≤720px wide, faststart) into
+// public/videos with a poster frame each. To add or swap one, put the MP4 and a
+// poster JPG in public/videos and edit this list. A slot with `src: null`
+// shows its poster with a "coming soon" tag.
+export const videoShowcase = {
+  eyebrow: "See it in motion",
+  title: "This is Airborne.",
+  body: "Real classes inside our studios: aerial flows, young flyers, strength and mobility, and yoga.",
+  videos: [
+    {
+      title: "Aerial flow",
+      src: "/videos/aerial-flow.mp4" as string | null,
+      poster: "/videos/aerial-flow.jpg",
+    },
+    {
+      title: "Kids aerial",
+      src: "/videos/kids-aerial.mp4" as string | null,
+      poster: "/videos/kids-aerial.jpg",
+    },
+    {
+      title: "Strength & mobility",
+      src: "/videos/strength-mobility.mp4" as string | null,
+      poster: "/videos/strength-mobility.jpg",
+    },
+    {
+      title: "Yoga",
+      src: "/videos/yoga.mp4" as string | null,
+      poster: "/videos/yoga.jpg",
+    },
+  ],
+};
+
+// Request a Call Back form.
+export const callback = {
+  eyebrow: "Talk to us",
+  title: "Request a call back.",
+  body: "Leave your details and our team will call you to answer questions, share prices and timings, and help you book a trial.",
+  // "Interested in" options. Keep in step with the formats list.
+  interests: [
+    "Aerial Fitness",
+    "Aerial Silk",
+    "Aerial Hoop",
+    "Mat Pilates",
+    "Functional Training",
+    "Dance Fitness",
+    "Trampoline Fitness",
+    "Yoga",
+    "Kids Aerial Fitness",
+    "Teacher Training Course",
+    "Not sure yet",
   ],
 };
 
