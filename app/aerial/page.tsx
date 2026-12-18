@@ -11,9 +11,9 @@ import { aerialPage, IMG } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Aerial Fitness in Mumbai — Silk & Hoop, Beginner Friendly",
+  title: "Aerial Fitness in Mumbai — Hammock, Hoop & Silk, Beginner Friendly",
   description:
-    "Airborne's signature aerial fitness: silk and hoop training that builds real strength, flexibility, and confidence. Fully guided from your first session. Adults and kids, Lower Parel and Mazgaon.",
+    "Airborne's signature aerial fitness: hammock, hoop and silk training that builds real strength, flexibility, and confidence. Fully guided from your first session. Adults and kids, Lower Parel and Mazgaon.",
   alternates: { canonical: "/aerial" },
 };
 
@@ -36,14 +36,14 @@ export default function AerialPage() {
         caption="Aerial class · Airborne studio"
       />
 
-      {/* Disciplines — two plates */}
+      {/* Disciplines — three plates */}
       <EditorialSection
         index="02"
         label="The apparatus"
         title={aerialPage.disciplines.title}
         lede={aerialPage.disciplines.body}
       >
-        <div className="grid gap-10 sm:grid-cols-2">
+        <div className="grid gap-10 sm:grid-cols-3 sm:gap-6 lg:gap-8">
           {aerialPage.disciplines.items.map((d) => (
             <Reveal key={d.name}>
               <article>
@@ -52,7 +52,7 @@ export default function AerialPage() {
                   alt={`${d.name} at Airborne`}
                   ratio="aspect-[4/5]"
                   caption={d.name}
-                  sizes="(max-width: 640px) 100vw, 40vw"
+                  sizes="(max-width: 640px) 100vw, 30vw"
                   imgClassName={d.focal}
                 />
                 <h3 className="mt-6 font-display text-2xl text-ink">{d.name}</h3>

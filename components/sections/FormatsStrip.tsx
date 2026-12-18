@@ -33,10 +33,10 @@ export function FormatsStrip() {
           </Reveal>
         </div>
 
-        <RevealGroup className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-media border border-line bg-line lg:grid-cols-4">
-          {formats.items.map((f) => {
+        <RevealGroup className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-media border border-line bg-line lg:grid-cols-3">
+          {formats.items.map((f, i) => {
             return (
-              <RevealItem key={f.name}>
+              <RevealItem key={f.name} className={i === 0 ? "col-span-2 lg:col-span-1" : ""}>
                 <Link
                   href="/classes"
                   className="group flex h-full flex-col gap-5 bg-canvas p-6 transition-colors duration-300 hover:bg-surface sm:p-7"

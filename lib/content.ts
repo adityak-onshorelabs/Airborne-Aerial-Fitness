@@ -77,6 +77,7 @@ export const IMG = {
   aerialSignature: PHOTO.classWide2,
   aerialDetail: PHOTO.adultInversion,
   aerialSilkHoop: PHOTO.adultHammock,
+  aerialFitness: PHOTO.adultHammock,
   aerialSilk: PHOTO.adultSplit2,
   // No hoop photo from the client yet: a real studio aerial shot stands in.
   aerialHoop: PHOTO.adultSeated,
@@ -100,6 +101,7 @@ export const IMG = {
   sessionShots: [PHOTO.adultLunge, PHOTO.functionalSquat, PHOTO.yogaTree],
   formats: {
     silkHoop: PHOTO.adultHammock,
+    aerialFitness: PHOTO.adultHammock,
     silk: PHOTO.adultSplit2,
     hoop: PHOTO.adultSeated, // stand-in until the client sends a hoop photo
     pilates: ART.pilates,
@@ -171,7 +173,7 @@ export const signatureAerial = {
   eyebrow: "Our signature",
   title: "Aerial Fitness, Elevated",
   body:
-    "Suspended from silks and hoops, aerial fitness builds real strength, flexibility, and control while you learn to move with the ground beneath you and the air around you. It looks extraordinary. It feels like flying. And it starts from the very first, fully guided session.",
+    "Suspended from hammocks, hoops and silks, aerial fitness builds real strength, flexibility, and control while you learn to move with the ground beneath you and the air around you. It looks extraordinary. It feels like flying. And it starts from the very first, fully guided session.",
   points: [
     {
       k: "Beginners welcome",
@@ -199,25 +201,31 @@ export const aerialPage = {
     eyebrow: "Our signature discipline",
     title: ["Aerial Fitness,", "Elevated"],
     lede:
-      "Suspended from silks and hoops, aerial fitness builds real strength, flexibility, and control while you learn to move with the ground beneath you and the air around you. It looks extraordinary. It feels like flying. And it starts from the very first, fully guided session.",
+      "Suspended from hammocks, hoops and silks, aerial fitness builds real strength, flexibility, and control while you learn to move with the ground beneath you and the air around you. It looks extraordinary. It feels like flying. And it starts from the very first, fully guided session.",
   },
   disciplines: {
-    eyebrow: "Two ways to fly",
-    title: "Silk & Hoop",
+    eyebrow: "Three ways to fly",
+    title: "Aerial Fitness, Hoop & Silk",
     body:
-      "Every Airborne aerialist trains across two apparatus, each teaching the body something the other can't.",
+      "Three aerial activities, each teaching the body something the others can't.",
     items: [
       {
-        name: "Aerial Silk",
-        line: "Two lengths of fabric become wraps, climbs, and dramatic drops. Silk builds grip strength, body awareness, and the confidence to trust your own line.",
-        img: IMG.aerialSilk,
-        focal: "object-top",
+        name: "Aerial Fitness",
+        line: "Where every aerialist begins. A soft hammock supports you through stretches, inversions and strength work, building the foundation for everything in the air.",
+        img: IMG.aerialFitness,
+        focal: "object-center",
       },
       {
         name: "Aerial Hoop",
         line: "A steel ring suspended in the air. Hoop rewards control and shapes, teaching you to hold, balance, and flow through poses with precision and grace.",
         img: IMG.aerialHoop,
         focal: "object-center",
+      },
+      {
+        name: "Aerial Silk",
+        line: "Two lengths of fabric become wraps, climbs, and dramatic drops. Silk builds grip strength, body awareness, and the confidence to trust your own line.",
+        img: IMG.aerialSilk,
+        focal: "object-top",
       },
     ],
   },
@@ -356,15 +364,20 @@ export const formats = {
     "Aerial is where Airborne begins, not where it ends. Explore the full range of formats, each held to the same premium standard.",
   items: [
     {
-      name: "Aerial Silk",
-      line: "Climbs, wraps and drops on fabric that build grip, grace and raw strength.",
-      img: IMG.formats.silk,
+      name: "Aerial Fitness",
+      line: "Hammock-supported stretches, inversions and strength: the foundation of flight.",
+      img: IMG.formats.aerialFitness,
       feature: true,
     },
     {
       name: "Aerial Hoop",
       line: "Strength and control on a suspended ring, flowing through poses with precision.",
       img: IMG.formats.hoop,
+    },
+    {
+      name: "Aerial Silk",
+      line: "Climbs, wraps and drops on fabric that build grip, grace and raw strength.",
+      img: IMG.formats.silk,
     },
     {
       name: "Mat Pilates",
@@ -605,8 +618,8 @@ export const callback = {
   // "Interested in" options. Keep in step with the formats list.
   interests: [
     "Aerial Fitness",
-    "Aerial Silk",
     "Aerial Hoop",
+    "Aerial Silk",
     "Mat Pilates",
     "Functional Training",
     "Dance Fitness",

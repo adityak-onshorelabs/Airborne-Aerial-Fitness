@@ -69,7 +69,7 @@ export default async function ClassesPage() {
         index="04"
         label="Formats"
         title="The full range"
-        lede="Eight disciplines, one standard."
+        lede="Nine disciplines, one standard."
       >
         <ul>
           {formats.items.map((f, i) => (
