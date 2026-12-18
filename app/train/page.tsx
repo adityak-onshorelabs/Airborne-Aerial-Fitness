@@ -12,7 +12,7 @@ import { siteConfig, telHref } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Train with Airborne — Aerial Fitness Teacher Training (WYA)",
   description:
-    "Aerial Fitness Certified Teacher Training Courses by founder Zamina Ladiwala, accredited by the World Yoga Alliance (WYA). Hammock Level 1 and Level 2 at Airborne, Lower Parel, Mumbai.",
+    "Aerial Fitness Certified Teacher Training Courses by founder Zamina Ladiwala, accredited by the World Yoga Alliance (WYA). Aerial Fitness Level 1 and Level 2 at Airborne, Lower Parel, Mumbai.",
   alternates: { canonical: "/train" },
 };
 

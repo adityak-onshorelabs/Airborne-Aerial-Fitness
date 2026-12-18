@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { siteConfig, telHref } from "@/lib/site-config";
+import { siteConfig, telHref, waHref } from "@/lib/site-config";
 import { footer } from "@/lib/content";
 import { Logo } from "@/components/ui/Logo";
 import { StoreButtons } from "@/components/ui/StoreButtons";
@@ -73,6 +73,14 @@ export function Footer() {
                       </span>
                     </span>
                   </Link>
+                  <a
+                    href={waHref(s.phone)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-[1.625rem] mt-1.5 inline-block text-[0.85rem] font-medium text-ink transition-colors hover:text-teal"
+                  >
+                    WhatsApp {s.phone}
+                  </a>
                 </li>
               ))}
             </ul>

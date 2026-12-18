@@ -46,9 +46,9 @@ export const trainPage = {
 
 export const courses: Course[] = [
   {
-    id: "hammock-level-1",
+    id: "aerial-fitness-level-1",
     level: "Level 1",
-    title: "Hammock Level 1",
+    title: "Aerial Fitness Level 1",
     dates: "18–22 January 2027",
     time: "10am – 4pm",
     location: "Airborne studio, Todi Mills, Lower Parel",
@@ -73,9 +73,9 @@ export const courses: Course[] = [
     price: null,
   },
   {
-    id: "hammock-level-2",
+    id: "aerial-fitness-level-2",
     level: "Level 2",
-    title: "Hammock Level 2",
+    title: "Aerial Fitness Level 2",
     subtitle: "Poses, Flows & Restorative Aerial Fitness",
     dates: "25–29 January 2027",
     time: "10am – 4pm",

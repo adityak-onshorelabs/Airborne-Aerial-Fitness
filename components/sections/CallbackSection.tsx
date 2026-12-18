@@ -3,7 +3,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CallbackForm } from "@/components/forms/CallbackForm";
 import { WhatsAppButton } from "@/components/ui/ContactButtons";
 import { callback } from "@/lib/content";
-import { siteConfig, telHref } from "@/lib/site-config";
+import { siteConfig, telHref, waHref } from "@/lib/site-config";
 
 /** "Request a Call Back" block: copy + direct numbers on the left, form right. */
 export function CallbackSection({
@@ -34,6 +34,24 @@ export function CallbackSection({
                       className="font-display text-2xl text-ink transition-colors hover:text-teal"
                     >
                       {p}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 font-sans text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-ink/50">
+                Studio WhatsApp
+              </p>
+              <ul className="mt-3 space-y-1.5 text-[0.98rem]">
+                {[siteConfig.locations.lowerParel, siteConfig.locations.mazgaon].map((l) => (
+                  <li key={l.name}>
+                    <span className="text-muted">{l.name}: </span>
+                    <a
+                      href={waHref(l.phone)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-ink transition-colors hover:text-teal"
+                    >
+                      {l.phone}
                     </a>
                   </li>
                 ))}

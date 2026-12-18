@@ -30,9 +30,9 @@ export const siteConfig = {
 
   // WhatsApp chat — the floating button and every "Chat on WhatsApp" CTA.
   whatsapp: {
-    // From the brochure contact list (first number, +91 98331 61481).
+    // Founder Zamina Ladiwala's number (+91 81082 82810), per the client.
     // Digits only, country code first, no "+" or spaces.
-    number: "919833161481",
+    number: "918108282810",
     // Pre-filled first message.
     message:
       "Hi Airborne! I'd like to know more about your classes, prices and timings.",
@@ -45,8 +45,9 @@ export const siteConfig = {
 
   contact: {
     email: "airbornefitnessindia@gmail.com",
-    // General enquiry numbers (both studios).
-    phones: ["+91 98331 61481", "+91 81082 82810"],
+    // Main enquiry number (founder, Zamina). Studio WhatsApp numbers live on
+    // each location below.
+    phones: ["+91 81082 82810"],
   },
 
   // Where website form entries (call-back requests, course sign-ups) are sent.
@@ -63,6 +64,8 @@ export const siteConfig = {
       address:
         "CD House, Ground Floor, Mathuradas Mill Compound, Unit No. 2, NM Joshi Marg, next to Antisocial Club, Lower Parel, Mumbai, Maharashtra 400013",
       landmark: "Next to Antisocial Club",
+      // Studio WhatsApp number.
+      phone: "+91 98331 61481",
       // PLACEHOLDER — replace with official Maps link from the app.
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Airborne+Aerial+Fitness+Lower+Parel+Mathuradas+Mill+Compound+Mumbai",
@@ -72,6 +75,8 @@ export const siteConfig = {
       address:
         "Airborne Aerial Fitness, 1st Floor, AF Business House, Nesbit Rd, Tadwadi, Mazgaon, Mumbai, Maharashtra 400010",
       landmark: "Above SBI Bank, next to Day 2 Day Chemist",
+      // Studio WhatsApp number.
+      phone: "+91 88281 01267",
       // PLACEHOLDER — replace with official Maps link from the app.
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Airborne+Aerial+Fitness+Mazgaon+Nesbit+Road+Mumbai",
@@ -89,6 +94,11 @@ export type SiteConfig = typeof siteConfig;
 /** wa.me deep link with the default (or a custom) pre-filled message. */
 export function whatsappUrl(message: string = siteConfig.whatsapp.message) {
   return `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(message)}`;
+}
+
+/** WhatsApp chat link for a specific number, e.g. a studio's "+91 98331 61481". */
+export function waHref(phone: string, message: string = siteConfig.whatsapp.message) {
+  return `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 }
 
 /** "+91 98331 61481" → "tel:+919833161481". */

@@ -10,7 +10,7 @@ import { KeyLabel } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { facilityIcon, IconSparkle, IconArrowUpRight } from "@/components/ui/icons";
 import { facilities, locations, studioVisit, IMG } from "@/lib/content";
-import { siteConfig, telHref } from "@/lib/site-config";
+import { siteConfig, waHref } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Studios — Lower Parel & Mazgaon, Mumbai",
@@ -116,19 +116,17 @@ export default function StudiosPage() {
                   </dt>
                   <dd className="text-ink">{s.landmark}</dd>
                   <dt className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-ink/50">
-                    Phone
+                    WhatsApp
                   </dt>
-                  <dd className="flex flex-wrap gap-x-3 gap-y-1">
-                    {siteConfig.contact.phones.map((p, j) => (
-                      <span key={p}>
-                        <a href={telHref(p)} className="text-ink underline-offset-4 transition-colors hover:text-teal hover:underline">
-                          {p}
-                        </a>
-                        {j < siteConfig.contact.phones.length - 1 && (
-                          <span aria-hidden className="ml-3 text-ink/30">|</span>
-                        )}
-                      </span>
-                    ))}
+                  <dd>
+                    <a
+                      href={waHref(s.phone)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ink underline-offset-4 transition-colors hover:text-teal hover:underline"
+                    >
+                      {s.phone}
+                    </a>
                   </dd>
                 </dl>
                 <Link
