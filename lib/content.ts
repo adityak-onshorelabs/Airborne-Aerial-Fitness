@@ -566,10 +566,6 @@ export const faqs = {
       a: "Safety is central to everything we do: inspected rigging, small-batch classes, and coaches trained to keep you secure at every step.",
     },
     {
-      q: "What should I wear?",
-      a: "Comfortable, fitted activewear that covers the backs of your knees and underarms works best for aerial. Bring water and an open mind.",
-    },
-    {
       q: "Are classes available for children?",
       a: "Yes. We run dedicated kids aerial and movement programs focused on confidence, coordination, and safe, supported play.",
     },
@@ -590,6 +586,58 @@ export const faqs = {
       a: "Yes. Our founder, Zamina Ladiwala, runs Aerial Fitness Certified Teacher Training Courses accredited by the World Yoga Alliance (WYA). See Train with Airborne for upcoming courses.",
     },
   ],
+  // From the client's "First Class Dos & Don'ts" poster.
+  firstClass: {
+    title: "Your first class.",
+    items: [
+      {
+        q: "What should I wear?",
+        a: "Comfortable, cotton-blend fitness clothes that won't get caught in the fabric. Avoid zippers and sleeveless tops. Bring water and an open mind.",
+      },
+      {
+        q: "Can I eat before class?",
+        a: "Avoid a heavy meal right before class. A full stomach can be uncomfortable when you're inverted.",
+      },
+      {
+        q: "Can I wear jewellery?",
+        a: "Please remove all jewellery and avoid long nails. They can get caught in the fabric, get in the way of your movement or damage the fabric.",
+      },
+      {
+        q: "What if I have an injury or a medical condition?",
+        a: "Let your instructor know about any existing injuries, health issues or medical conditions before the class starts.",
+      },
+    ],
+  },
+  // From the client's "Please Note" and "Rules & Regulations" posters.
+  policies: {
+    title: "Studio policies & rules.",
+    items: [
+      {
+        q: "When do I pay?",
+        a: "All payments are made in advance, before you attend any class. Pay before your membership starts, and renew on or before the last class of your current membership.",
+      },
+      {
+        q: "Does my trial class count towards a membership?",
+        a: "Yes. If you enrol within 48 hours of your trial class, your trial payment is adjusted against your membership fee.",
+      },
+      {
+        q: "What is your refund policy?",
+        a: "No refunds are issued for memberships or individual classes once payment has been made. Memberships are non-transferable and non-extendable, except when the studio cancels a session.",
+      },
+      {
+        q: "What if I can't make it to a class?",
+        a: "Inform your trainer at least 2 hours before the class, otherwise it counts as a class attended. You can make up a missed class in any other existing batch, subject to availability.",
+      },
+      {
+        q: "What about shoes?",
+        a: "Strictly no outside shoes inside the studio. For Functional Training and Trampoline Fitness, please carry clean indoor shoes used only for the session. Thank you for helping us keep the studio clean and safe for everyone.",
+      },
+      {
+        q: "Do you take photos or videos during class?",
+        a: "We sometimes capture moments during sessions. If you'd like to opt out, please let your trainer know beforehand.",
+      },
+    ],
+  },
 };
 
 // Where prices / timings used to be: send visitors to the app or WhatsApp.
