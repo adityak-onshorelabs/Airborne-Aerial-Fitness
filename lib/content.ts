@@ -14,7 +14,7 @@
 // class). Files are resized to ≤2000px with camera/GPS metadata stripped. To
 // swap a photo, drop the file into public/photos and repoint a slot below.
 //
-// Classes with no real photo yet (aerial hoop, Pilates, trampoline, dance) use
+// Classes with no real photo yet (Pilates, trampoline, dance) use
 // the client's own class icon artwork (public/icons, from the "AAF - Window
 // (3)" icon set) instead. Any slot that points at an /icons/ file is rendered
 // as an artwork plate (contained, on a paper ground) rather than a cropped
@@ -33,6 +33,9 @@ const PHOTO = {
   adultBackbend: "/photos/aerial-adult-backbend.jpg",
   adultSeated: "/photos/aerial-adult-seated.jpg",
   adultInversion: "/photos/aerial-adult-inversion.jpg",
+  // Drive: hoop & silk (client upload, Dec 2026).
+  hoop: "/photos/aerial-hoop.jpg",
+  silk: "/photos/aerial-silk.jpg",
   // Drive: functional training.
   functionalGroup: "/photos/functional-group.jpg",
   functionalKettlebell: "/photos/functional-kettlebell.jpg",
@@ -78,9 +81,8 @@ export const IMG = {
   aerialDetail: PHOTO.adultInversion,
   aerialSilkHoop: PHOTO.adultHammock,
   aerialFitness: PHOTO.adultHammock,
-  aerialSilk: PHOTO.adultSplit2,
-  // No hoop photo from the client yet: a real studio aerial shot stands in.
-  aerialHoop: PHOTO.adultSeated,
+  aerialSilk: PHOTO.silk,
+  aerialHoop: PHOTO.hoop,
   adults: PHOTO.adultSplit,
   kids: PHOTO.kids(3),
   // Kids page triptych.
@@ -102,8 +104,8 @@ export const IMG = {
   formats: {
     silkHoop: PHOTO.adultHammock,
     aerialFitness: PHOTO.adultHammock,
-    silk: PHOTO.adultSplit2,
-    hoop: PHOTO.adultSeated, // stand-in until the client sends a hoop photo
+    silk: PHOTO.silk,
+    hoop: PHOTO.hoop,
     pilates: ART.pilates,
     functional: PHOTO.functionalKettlebell,
     dance: PHOTO.classWide, // no dance photo or icon yet: generic studio shot
