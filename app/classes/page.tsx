@@ -7,6 +7,7 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { CallbackSection } from "@/components/sections/CallbackSection";
 import { ClassDetails } from "@/components/classes/ClassDetails";
 import { ClassIcon } from "@/components/ui/ClassIcon";
+import { ClassTags } from "@/components/ui/ClassTags";
 import { ContactButtons } from "@/components/ui/ContactButtons";
 import { KeyLabel } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
@@ -82,9 +83,12 @@ export default async function ClassesPage() {
                   <ClassIcon name={f.name} className="h-full" />
                 </span>
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-                  <h3 className="font-display text-2xl text-ink sm:text-3xl">
-                    {f.name}
-                  </h3>
+                  <div>
+                    <h3 className="font-display text-2xl text-ink sm:text-3xl">
+                      {f.name}
+                    </h3>
+                    <ClassTags audience={f.audience} level={f.level} className="mt-2" />
+                  </div>
                   <p className="max-w-md text-[0.95rem] leading-snug text-muted">
                     {f.line}
                   </p>

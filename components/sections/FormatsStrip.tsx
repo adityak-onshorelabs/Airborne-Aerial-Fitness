@@ -3,6 +3,7 @@ import { Shell, Eyebrow } from "@/components/ui/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { IconArrowUpRight } from "@/components/ui/icons";
 import { ClassIcon } from "@/components/ui/ClassIcon";
+import { ClassTags } from "@/components/ui/ClassTags";
 import { formats } from "@/lib/content";
 
 /**
@@ -47,7 +48,8 @@ export function FormatsStrip() {
                     className="h-20 transition-transform duration-500 ease-out-quint group-hover:-translate-y-0.5 sm:h-24"
                   />
                   <div className="mt-auto">
-                    <h3 className="font-display text-lg leading-snug text-ink">
+                    <ClassTags audience={f.audience} level={f.level} />
+                    <h3 className="mt-3 font-display text-lg leading-snug text-ink">
                       {f.name}
                     </h3>
                     <p className="mt-1.5 text-[0.85rem] leading-snug text-muted">

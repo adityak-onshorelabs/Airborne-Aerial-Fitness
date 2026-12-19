@@ -4,17 +4,17 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import type { ClassType } from "@/lib/zuno-format";
 
-// Preferred display order — signature aerial first, kids last. Any class the
+// Display order: same as the app's "Explore Classes" carousel. Any class the
 // backend adds that isn't listed here is appended in its original order.
 const ORDER = [
   "Aerial Fitness",
   "Aerial Silk & Hoop",
-  "Mat Pilates",
-  "Functional Training",
   "Dance Fitness",
+  "Functional Training",
+  "Kids Aerial Fitness",
+  "Mat Pilates",
   "Trampoline Fitness",
   "Yoga",
-  "Kids Aerial Fitness",
 ];
 
 function ordered(types: ClassType[]): ClassType[] {
