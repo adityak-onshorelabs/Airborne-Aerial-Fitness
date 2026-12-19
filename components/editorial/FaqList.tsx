@@ -8,12 +8,22 @@ import { faqs } from "@/lib/content";
  * Editorial FAQ — numbered, hairline-ruled accordion in the Dossier language.
  * Sharp corners, tabular index, no rounded cards. First item open by default.
  */
-export function FaqList() {
-  const [open, setOpen] = useState(0);
+export function FaqList({
+  items = faqs.items,
+  id = "faq",
+  defaultOpen = 0,
+}: {
+  items?: readonly { q: string; a: string }[];
+  /** Unique per list on a page, for aria-controls ids. */
+  id?: string;
+  /** Index of the item open on load; -1 for none. */
+  defaultOpen?: number;
+} = {}) {
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
     <ul>
-      {faqs.items.map((item, i) => {
+      {items.map((item, i) => {
         const isOpen = open === i;
         return (
           <li key={item.q} className="border-t border-ink/12 last:border-b">
@@ -21,7 +31,7 @@ export function FaqList() {
               <button
                 type="button"
                 aria-expanded={isOpen}
-                aria-controls={`faq-${i}`}
+                aria-controls={`${id}-${i}`}
                 onClick={() => setOpen(isOpen ? -1 : i)}
                 className="group flex w-full items-center gap-5 py-7 text-left sm:gap-8"
               >
@@ -41,7 +51,7 @@ export function FaqList() {
               </button>
             </h3>
             <div
-              id={`faq-${i}`}
+              id={`${id}-${i}`}
               className={`grid transition-[grid-template-rows] duration-400 ease-out-quint ${
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
               }`}

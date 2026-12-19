@@ -118,7 +118,7 @@ export function SignatureAerial() {
                 <div data-speed={0.9} className="absolute inset-x-0 -inset-y-[14%]">
                   <Image
                     src={IMG.aerialSignature}
-                    alt="A powerful aerial silk pose held with control and grace inside the Airborne studio"
+                    alt="Members in an aerial hammock class at the Airborne studio"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
@@ -137,7 +137,7 @@ export function SignatureAerial() {
                 <div data-speed={1.1} className="absolute inset-x-0 -inset-y-[16%]">
                   <Image
                     src={IMG.aerialDetail}
-                    alt="Close detail of an aerialist's grip and line, showing strength and precision"
+                    alt="An inverted aerial split on the hammock, held with strength and precision"
                     fill
                     sizes="(max-width: 1024px) 60vw, 30vw"
                     className="object-cover"

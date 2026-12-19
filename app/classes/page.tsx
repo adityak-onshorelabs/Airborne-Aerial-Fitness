@@ -2,30 +2,17 @@ import type { Metadata } from "next";
 import {
   EditorialHero,
   EditorialSection,
-  IndexKicker,
-  Plate,
 } from "@/components/editorial/kit";
 import { FinalCta } from "@/components/sections/FinalCta";
-import { MembershipPlans } from "@/components/classes/MembershipPlans";
-import { CurrentOffers } from "@/components/classes/CurrentOffers";
-import { ClassCalendar } from "@/components/classes/ClassCalendar";
+import { CallbackSection } from "@/components/sections/CallbackSection";
+import { ClassDetails } from "@/components/classes/ClassDetails";
+import { ClassIcon } from "@/components/ui/ClassIcon";
+import { ClassTags } from "@/components/ui/ClassTags";
+import { ContactButtons } from "@/components/ui/ContactButtons";
 import { KeyLabel } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
-import { formats, classesFlow, IMG } from "@/lib/content";
-import { siteConfig } from "@/lib/site-config";
-import { getPlans, getSchedule, getClassTypes } from "@/lib/zuno";
-
-// Discipline imagery for each membership category (names match the Zuno API).
-const CATEGORY_IMG: Record<string, string> = {
-  "Aerial Fitness": IMG.brand,
-  "Aerial Silk & Hoop": IMG.formats.silkHoop,
-  "Mat Pilates": IMG.formats.pilates,
-  "Functional Training": IMG.formats.functional,
-  "Dance Fitness": IMG.formats.dance,
-  "Trampoline Fitness": IMG.formats.trampoline,
-  Yoga: IMG.formats.yoga,
-  "Kids Aerial Fitness": IMG.formats.kidsAerial,
-};
+import { formats, classesFlow, pricesTimings, IMG } from "@/lib/content";
+import { getClassTypes } from "@/lib/zuno";
 
 export const metadata: Metadata = {
   title: "Classes — Pilates, Functional, Dance, Yoga & Aerial",
@@ -35,11 +22,13 @@ export const metadata: Metadata = {
 };
 
 export default async function ClassesPage() {
-  const [plans, schedule, classTypes] = await Promise.all([
-    getPlans(),
-    getSchedule(),
-    getClassTypes(),
-  ]);
+  const classTypes = await getClassTypes();
+  const icons = Object.fromEntries(
+    classTypes.map((c) => [
+      c.name,
+      <ClassIcon key={c.name} name={c.name} className="h-[58%] max-h-64" />,
+    ]),
+  );
 
   return (
     <>
@@ -54,82 +43,52 @@ export default async function ClassesPage() {
           </>
         }
         lede={formats.body}
-        image={IMG.formats.dance}
-        imageAlt="A high-energy dance fitness class at Airborne"
-        caption="Dance Fitness · Airborne"
+        image={IMG.formats.silkHoop}
+        imageAlt="An aerial hammock pose at the Airborne studio"
+        caption="Aerial · Airborne"
       />
 
-      {/* Membership plans — pricing per discipline, booking routes to the app */}
+      {/* Each class, described. Prices, packages and timings are NOT shown on
+          the site: the app and WhatsApp buttons take their place. */}
       <EditorialSection
         index="03"
-        label="Membership"
-        title="Plans for every rhythm"
-        lede="Drop in for a trial or commit to a season. Sessions are booked and paid in the Airborne app."
+        label="The Classes"
+        title="Find your class"
+        lede="Choose a class to see who it's for and what it covers."
         tone="surface"
       >
-        <MembershipPlans
-          plans={plans}
-          images={CATEGORY_IMG}
+        <ClassDetails
           classTypes={classTypes}
-          downloadUrl={siteConfig.app.downloadUrl}
+          icons={icons}
+          note={pricesTimings.body}
+          actions={<ContactButtons />}
         />
       </EditorialSection>
 
-      {/* Current offers — mirrors the app's active promotions, redeem in-app */}
+      {/* Formats — numbered index with the client's class icons */}
       <EditorialSection
         index="04"
-        label="Current Offers"
-        title="Ways to save"
-        lede="Live membership offers, applied automatically when you check out in the app."
-      >
-        <CurrentOffers downloadUrl={siteConfig.app.downloadUrl} />
-      </EditorialSection>
-
-      {/* Weekly schedule — full-width calendar (custom, wider than the split grid) */}
-      <section className="bg-canvas">
-        <div className="mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12">
-          <div className="border-t border-ink/12 py-16 sm:py-20 lg:py-24">
-            <Reveal>
-              <IndexKicker index="05">Weekly Schedule</IndexKicker>
-              <h2 className="headline mt-6 max-w-[22ch] text-display-md text-ink">
-                Find your class
-              </h2>
-              <p className="mt-5 max-w-prose leading-relaxed text-muted">
-                The full week across both studios. Filter by location and
-                discipline, then reserve your spot in the app.
-              </p>
-            </Reveal>
-            <div className="mt-10 lg:mt-12">
-              <ClassCalendar slots={schedule} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Formats — numbered index with thumbnails */}
-      <EditorialSection
-        index="06"
         label="Formats"
         title="The full range"
-        lede="Seven disciplines, one standard. Every session lives in the app."
+        lede="Nine disciplines, one standard."
       >
         <ul>
           {formats.items.map((f, i) => (
             <Reveal key={f.name}>
-              <li className="group grid grid-cols-[auto,4rem,1fr] items-center gap-5 border-t border-ink/12 py-5 sm:grid-cols-[auto,5rem,1fr] sm:gap-8">
+              <li className="group grid grid-cols-[auto,4.5rem,1fr] items-center gap-5 border-t border-ink/12 py-5 sm:grid-cols-[auto,6rem,1fr] sm:gap-8">
                 <span className="font-sans text-[0.72rem] font-semibold tabular-nums tracking-[0.2em] text-teal">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <Plate
-                  src={f.img}
-                  alt={f.name}
-                  ratio="aspect-square"
-                  sizes="5rem"
-                />
+                <span className="flex h-16 items-center justify-center sm:h-20">
+                  <ClassIcon name={f.name} className="h-full" />
+                </span>
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-                  <h3 className="font-display text-2xl text-ink sm:text-3xl">
-                    {f.name}
-                  </h3>
+                  <div>
+                    <h3 className="font-display text-2xl text-ink sm:text-3xl">
+                      {f.name}
+                    </h3>
+                    <ClassTags audience={f.audience} level={f.level} className="mt-2" />
+                  </div>
                   <p className="max-w-md text-[0.95rem] leading-snug text-muted">
                     {f.line}
                   </p>
@@ -142,16 +101,16 @@ export default async function ClassesPage() {
 
       {/* How it works — 3 steps */}
       <EditorialSection
-        index="07"
+        index="05"
         label="How it works"
         title={classesFlow.title}
         lede={classesFlow.body}
         tone="surface"
         images={IMG.sessionShots}
         imagesAlt={[
-          "Gymnastic rings hanging in the Airborne studio",
-          "An athlete mid pull-up, building back and grip strength",
-          "An athlete holding a controlled position on the rings",
+          "A supported aerial lunge on the hammock",
+          "A functional training squat with a medicine ball",
+          "A yoga tree pose at the Airborne studio",
         ]}
       >
         <div className="grid gap-px border border-ink/12 bg-ink/12 sm:grid-cols-3">
@@ -168,7 +127,7 @@ export default async function ClassesPage() {
       </EditorialSection>
 
       {/* Levels */}
-      <EditorialSection index="08" label="Levels" title={classesFlow.levels.title}>
+      <EditorialSection index="06" label="Levels" title={classesFlow.levels.title}>
         <div className="grid gap-x-12">
           {classesFlow.levels.items.map((lvl, i) => (
             <Reveal key={lvl.k}>
@@ -187,6 +146,8 @@ export default async function ClassesPage() {
           ))}
         </div>
       </EditorialSection>
+
+      <CallbackSection />
 
       <FinalCta />
     </>

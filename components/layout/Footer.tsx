@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, telHref, waHref } from "@/lib/site-config";
 import { footer } from "@/lib/content";
 import { Logo } from "@/components/ui/Logo";
 import { StoreButtons } from "@/components/ui/StoreButtons";
@@ -21,14 +21,31 @@ export function Footer() {
             <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-muted">
               {footer.brandLine}
             </p>
+            <ul className="mt-6 space-y-2 text-[0.92rem]">
+              {siteConfig.contact.phones.map((p) => (
+                <li key={p}>
+                  <a href={telHref(p)} className="font-medium text-ink transition-colors hover:text-teal">
+                    {p}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="text-muted transition-colors hover:text-ink"
+                >
+                  {siteConfig.contact.email}
+                </a>
+              </li>
+            </ul>
             <Link
               href={siteConfig.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-[0.9rem] text-muted transition-colors hover:text-ink"
+              className="mt-5 inline-flex items-center gap-2 text-[0.9rem] text-muted transition-colors hover:text-ink"
             >
               <IconInstagram className="h-5 w-5" />
-              Instagram
+              {siteConfig.social.instagramHandle}
             </Link>
           </div>
 
@@ -51,8 +68,19 @@ export function Footer() {
                       <span className="mt-1 block text-[0.85rem] leading-snug text-muted">
                         {s.address}
                       </span>
+                      <span className="mt-1 block text-[0.8rem] leading-snug text-subtle">
+                        Landmark: {s.landmark}
+                      </span>
                     </span>
                   </Link>
+                  <a
+                    href={waHref(s.phone)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-[1.625rem] mt-1.5 inline-block text-[0.85rem] font-medium text-ink transition-colors hover:text-teal"
+                  >
+                    WhatsApp {s.phone}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -69,7 +97,7 @@ export function Footer() {
           </div>
         </Reveal>
 
-        <div className="flex flex-col gap-4 border-t border-line py-7 text-[0.82rem] text-subtle sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-line pb-24 pt-7 text-[0.82rem] text-subtle sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {siteConfig.name}. Mumbai.
           </p>

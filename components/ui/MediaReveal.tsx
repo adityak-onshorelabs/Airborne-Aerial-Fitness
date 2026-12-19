@@ -17,7 +17,7 @@ import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
  *  - framer clip-wipe + settle scale on enter (clipReveal), so the image reveals
  *    rather than hard-cuts in.
  *
- * Reduced-motion → fully static (no data-speed, no clip), matching MediaFrame.
+ * Reduced-motion → static: the clip-wipe is skipped and the smoother is off.
  * Keeps MediaFrame's overlay vocabulary + rounded/ring shell.
  */
 export function MediaReveal({
@@ -102,16 +102,15 @@ export function MediaReveal({
     <div
       className={`group/media relative overflow-hidden ${rounded} bg-veil ring-1 ring-inset ring-black/[0.06] ${className}`}
     >
-      {reduce ? (
-        <div className="absolute inset-0">{img}</div>
-      ) : (
-        <div ref={revealRef} className="absolute inset-0">
-          {/* Oversized so ScrollSmoother drift never reveals the frame edge. */}
-          <div data-speed={speed} className="absolute inset-x-0 -inset-y-[20%]">
-            {img}
-          </div>
+      {/* Same markup on server and client (no reduced-motion branch), so
+          hydration matches. Under reduced motion the GSAP wipe below never
+          runs and ScrollSmoother is not created, so data-speed is inert. */}
+      <div ref={revealRef} className="absolute inset-0">
+        {/* Oversized so ScrollSmoother drift never reveals the frame edge. */}
+        <div data-speed={speed} className="absolute inset-x-0 -inset-y-[20%]">
+          {img}
         </div>
-      )}
+      </div>
 
       {overlay !== "none" && (
         <div

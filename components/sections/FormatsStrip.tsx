@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Shell, Eyebrow } from "@/components/ui/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { formatIcon, IconSparkle, IconArrowUpRight } from "@/components/ui/icons";
+import { IconArrowUpRight } from "@/components/ui/icons";
+import { ClassIcon } from "@/components/ui/ClassIcon";
+import { ClassTags } from "@/components/ui/ClassTags";
 import { formats } from "@/lib/content";
 
 /**
- * Subtle formats showcase for the home page. A quiet, icon-led index of every
- * discipline — no photography, no cards, just thin marks and type — so it reads
+ * Subtle formats showcase for the home page. An icon-led index of every
+ * discipline (the client's class icon artwork) and type, so it reads
  * as a calm menu beneath the signature aerial scene. Full detail lives on
  * /classes.
  */
@@ -32,18 +34,22 @@ export function FormatsStrip() {
           </Reveal>
         </div>
 
-        <RevealGroup className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-media border border-line bg-line lg:grid-cols-4">
-          {formats.items.map((f) => {
-            const Icon = formatIcon[f.name] ?? IconSparkle;
+        <RevealGroup className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-media border border-line bg-line lg:grid-cols-3">
+          {formats.items.map((f, i) => {
             return (
-              <RevealItem key={f.name}>
+              <RevealItem key={f.name} className={i === 0 ? "col-span-2 lg:col-span-1" : ""}>
                 <Link
                   href="/classes"
-                  className="group flex h-full flex-col gap-4 bg-canvas p-6 transition-colors duration-300 hover:bg-surface sm:p-7"
+                  className="group flex h-full flex-col gap-5 bg-canvas p-6 transition-colors duration-300 hover:bg-surface sm:p-7"
                 >
-                  <Icon className="h-7 w-7 text-teal transition-transform duration-500 ease-out-quint group-hover:-translate-y-0.5" />
+                  {/* Client's class icon artwork */}
+                  <ClassIcon
+                    name={f.name}
+                    className="h-20 transition-transform duration-500 ease-out-quint group-hover:-translate-y-0.5 sm:h-24"
+                  />
                   <div className="mt-auto">
-                    <h3 className="font-display text-lg leading-snug text-ink">
+                    <ClassTags audience={f.audience} level={f.level} />
+                    <h3 className="mt-3 font-display text-lg leading-snug text-ink">
                       {f.name}
                     </h3>
                     <p className="mt-1.5 text-[0.85rem] leading-snug text-muted">
@@ -54,17 +60,6 @@ export function FormatsStrip() {
               </RevealItem>
             );
           })}
-          <RevealItem>
-            <Link
-              href="/classes"
-              className="group flex h-full flex-col justify-between gap-4 bg-surface p-6 transition-colors duration-300 hover:bg-teal sm:p-7"
-            >
-              <IconArrowUpRight className="h-7 w-7 text-teal transition-all duration-500 ease-out-quint group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#04201f]" />
-              <h3 className="font-display text-lg leading-snug text-ink transition-colors duration-300 group-hover:text-[#04201f]">
-                See all classes
-              </h3>
-            </Link>
-          </RevealItem>
         </RevealGroup>
       </Shell>
     </section>

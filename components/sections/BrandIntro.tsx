@@ -25,7 +25,7 @@ export function BrandIntro() {
           <div className="lg:col-span-5">
             <MediaReveal
               src={IMG.brand}
-              alt="A coach guiding a member through a controlled aerial movement in a calm, light-filled Airborne studio"
+              alt="An aerial backbend on the hammock in front of the Airborne studio wall"
               className="aspect-[4/5]"
               sizes="(max-width: 1024px) 100vw, 40vw"
               overlay="soft"

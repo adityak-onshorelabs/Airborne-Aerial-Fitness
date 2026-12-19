@@ -1,23 +1,20 @@
 /**
  * Server-side proxy for the Airborne booking backend (Zuno).
  *
- * The /classes page shows membership pricing and the weekly timetable, but the
- * marketing site never books or takes payment — every CTA routes to the app.
- * These loaders run ONLY on the server (React Server Components); the browser
- * never talks to Zuno directly. Responses are cached via Next's fetch cache
- * (`revalidate`), so Zuno is hit at most once per window regardless of traffic.
- * On any failure we fall back to a frozen snapshot so the page never empties.
+ * The site only reads the class TYPES (name, age group, description points) so
+ * /classes can describe each class. It never shows prices, packages or class
+ * timings: those live in the app, and visitors are sent to the app or WhatsApp
+ * for them. This loader runs ONLY on the server (React Server Components); the
+ * browser never talks to Zuno directly. Responses are cached via Next's fetch
+ * cache (`revalidate`), so Zuno is hit at most once per window regardless of
+ * traffic. On any failure we fall back to a frozen snapshot.
  *
- * Pure types + formatting helpers live in ./zuno-format (client-safe).
+ * Pure types live in ./zuno-format (client-safe).
  */
-import {
-  FALLBACK_PLANS,
-  FALLBACK_SCHEDULE,
-  FALLBACK_CLASS_TYPES,
-} from "./zuno-fallback";
-import type { PlansByCategory, Slot, ClassType } from "./zuno-format";
+import { FALLBACK_CLASS_TYPES } from "./zuno-fallback";
+import type { ClassType } from "./zuno-format";
 
-export type { Plan, PlansByCategory, Slot, ClassType } from "./zuno-format";
+export type { ClassType } from "./zuno-format";
 
 const ZUNO_BASE = "https://airborne.zuno.club/api";
 // Re-pull at most hourly. Bump higher (e.g. 86400) if the data rarely changes.
@@ -35,15 +32,6 @@ async function fetchJson<T>(path: string, fallback: T): Promise<T> {
     console.error(`[zuno] ${path} fetch failed, using snapshot:`, err);
     return fallback;
   }
-}
-
-export function getPlans(): Promise<PlansByCategory> {
-  return fetchJson<PlansByCategory>("plans", FALLBACK_PLANS);
-}
-
-export async function getSchedule(): Promise<Slot[]> {
-  const slots = await fetchJson<Slot[]>("schedule", FALLBACK_SCHEDULE);
-  return slots.filter((s) => s.isActive);
 }
 
 export async function getClassTypes(): Promise<ClassType[]> {
