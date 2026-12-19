@@ -207,12 +207,12 @@ export const aerialPage = {
   },
   disciplines: {
     eyebrow: "Three ways to fly",
-    title: "Aerial Fitness, Hoop & Silk",
+    title: "Aerial Hammock, Hoop & Silk",
     body:
       "Three aerial activities, each teaching the body something the others can't.",
     items: [
       {
-        name: "Aerial Fitness",
+        name: "Aerial Hammock",
         line: "Where every aerialist begins. A soft hammock supports you through stretches, inversions and strength work, building the foundation for everything in the air.",
         img: IMG.aerialFitness,
         focal: "object-center",
